@@ -1,0 +1,115 @@
+/* Wider About section, with skill columns sized to fit their text */
+@media (min-width: 992px) {
+    #about .content {
+        width: 83.33%;
+    }
+}
+
+#about ul {
+    grid-template-columns: repeat(4, auto);
+}
+
+@media (max-width: 1399px) {
+    #about ul {
+        grid-template-columns: repeat(3, auto);
+    }
+}
+
+@media (max-width: 767px) {
+    #about ul {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* No hero photo is set in config.yaml; without this the theme shows a broken image */
+#hero .image:has(img[src=""]) {
+    display: none !important;
+}
+
+/* List companies beside the job details, or above them on phones */
+#experience .experience-container {
+    padding: 1.5rem !important;
+}
+
+#experience #pills-tab {
+    flex-direction: column;
+    flex-wrap: nowrap;
+}
+
+#experience #pills-tab .nav-link {
+    border-bottom: 0;
+    border-left: 3px solid transparent;
+    padding: .6rem 1rem;
+    line-height: 1.3;
+}
+
+#experience #pills-tab .nav-link:hover,
+#experience #pills-tab .nav-link.active {
+    border-left-color: var(--primary-color);
+}
+
+#experience #pills-tab .nav-link.active {
+    color: var(--primary-color) !important;
+    opacity: 1;
+}
+
+@media (max-width: 767px) {
+    #experience #pills-tab {
+        border-bottom: 1px solid rgb(128 128 128 / 25%);
+        margin-bottom: 1rem !important;
+        padding-bottom: 1rem;
+    }
+}
+
+@media (min-width: 768px) {
+    #experience .row > div {
+        width: 100%;
+    }
+
+    #experience .experience-container {
+        display: flex;
+        gap: 1.5rem;
+    }
+
+    #experience #pills-tab {
+        flex: 0 0 210px;
+        border-right: 1px solid rgb(128 128 128 / 25%);
+    }
+
+    #experience #pills-tabContent {
+        flex: 1;
+        min-width: 0;
+    }
+}
+
+@media (min-width: 992px) {
+    #experience .row > div {
+        width: 83.33%;
+    }
+}
+
+/* Job title, then the company link on its own line, with the date level with the title */
+#experience .tab-pane .d-flex.justify-content-between {
+    align-items: flex-start !important;
+    margin-bottom: .5rem;
+}
+
+#experience .tab-pane .d-flex > div:first-child > small {
+    display: none;
+}
+
+#experience .tab-pane .d-flex > div:first-child > a {
+    display: block;
+    width: fit-content;
+}
+
+#experience .tab-pane small {
+    white-space: nowrap;
+}
+
+/* On phones, put the job date on its own line under the title */
+@media (max-width: 767px) {
+    #experience .tab-pane .d-flex.justify-content-between {
+        flex-wrap: wrap;
+    }
+}

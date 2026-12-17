@@ -22,6 +22,20 @@ markup:
     renderer:
       unsafe: true
 
+menus:
+  main:
+    - identifier: conferences
+      name: Conferences
+      title: Conference talks
+      url: /#conferences
+      weight: 1
+    # Listed here, not in navbar.menus, so it follows Conferences
+    - identifier: achievements
+      name: Achievements
+      title: Achievements
+      url: /#achievements
+      weight: 2
+
 # Menus:
 #   main:
 #     - identifier: resume
@@ -56,7 +70,8 @@ params:
   title: "Hugo Profile"
   description: Senior Data Engineer and Machine Learning Engineer.   
   # staticPath: ""  # The path to serve the static files from
-  favicon: "images/icon.png"
+  favicon: "/images/icon.png"
+  customCSS: true # Loads static/style.css
 
   # Whether to serve bootstrap css and js files from CDN or not. Can be set to true, "css" or "js" to choose between
   # serving both, only the css, or only the js files through the CDN. Any other value will make so that CDN is not used.
@@ -117,7 +132,7 @@ params:
       disableExperience: false
       disableEducation: false
       disableProjects: false
-      disableAchievements: false
+      disableAchievements: true
       disableContact: false
 
   # Hero
@@ -126,7 +141,7 @@ params:
     intro: "Hi, my name is"
     title: "Thomas."
     subtitle: "I build resilient, scalable enterprise data platforms"
-    content: "Data Engineer specializing in AI and MLOps—building scalable data platforms, extensible warehouses, and end‑to‑end ML pipelines that ship value."
+    content: "Data Engineer specializing in AI, building scalable data platforms, extensible warehouses, and end‑to‑end ML pipelines that ship value."
     # image: images/profile.JPG
     bottomImage:
       enable: true
@@ -157,7 +172,9 @@ params:
     title: "About Me"
     # image: ""
     content: |-
-      I am a seasoned engineer with over 8 years of experience in the Design, and Deployment of Data Engineering, Analytical Solutions and Machine Learning Models across the U.S, Middle East, and India.
+      Data platform architect and technical lead, in big data engineering since 2016.
+
+      I design and build data platforms that make large-scale science fast, reliable and affordable: AWS lakehouses holding billions of rows, ML data pipelines, AI agents that repair broken data pipelines in production, and FinOps practices that save six figures a year. I also set technical direction and mentor data scientists in data modeling and orchestration.
     skills:
       enable: true
       title: "Here are a few technologies I've been working with:"
@@ -165,50 +182,51 @@ params:
         - "Python"
         - "SQL"
         - "Amazon Web Services (AWS)"
-        - "dbt"
-        - "Dagster"
-        - "Docker"
-        - "MLOps"
-        - "GitHub Actions"
-        - "CI/CD"
-        - "Scala"
-        - "Bash Shell Scripting"
         - "Apache Spark/PySpark"
-        - "Extract Transform Load (ETL)"
-        - "Airflow"
+        - "dbt"
+        - "Apache Iceberg"
+        - "Dagster"
+        - "Data Architecture"
+        - "Data Modeling"
+        - "Data Lakehouse"
+        - "ETL/ELT"
+        - "Scala"
+        - "AI Agents"
+        - "Amazon Bedrock"
+        - "Large Language Models (LLM)"
+        - "Generative AI"
+        - "Named Entity Recognition (NER)"
+        - "MLOps"
+        - "MLflow"
+        - "Event-Driven Architecture"
+        - "Change Data Capture (CDC)"
+        - "Data Governance"
+        - "FinOps"
+        - "CI/CD"
+        - "Infrastructure as Code (IaC)"
+        - "Amazon Athena"
+        - "AWS Glue"
+        - "Amazon EMR"
+        - "AWS Batch"
+        - "AWS Lambda"
+        - "AWS Step Functions"
+        - "Amazon EventBridge"
+        - "Amazon Redshift"
+        - "AWS CDK"
+        - "AWS CloudFormation"
+        - "Docker"
+        - "GitHub Actions"
+        - "Bash Shell Scripting"
         - "Snowflake"
-        - "Streamlit"
-        - "Tableau"
-        - "Redshift"
-        - "Microsoft SQL Server"
         - "PostgreSQL"
-        - "MariaDB"
-        - "MySQL"
         - "DynamoDB"
         - "MongoDB"
-        - "Neo4j"
-        - "Hadoop"
+        - "Microsoft SQL Server"
+        - "MySQL"
         - "Kafka"
-        - "Unix"
-        - "DevOps"
-        - "Agile"
-        - "Maven"
-        - "GitOps"
-        - "Atlassian Bamboo"
-        - "Bitbucket"
-        - "Jira"
-        - "Jupyter Notebooks"
-        - "MLFlow"
-        - "Flask"
-        - "API"
-        - "DVC"
-        - "Big Data"
-        - "Data Warehousing"
-        - "Data Modeling"
-        - "Statistics"
-
-
-
+        - "Hadoop/Hive"
+        - "Tableau"
+        - "Streamlit"
 
   # Experience
   experience:
@@ -216,81 +234,80 @@ params:
     # title: "Custom Name"
     items:
 
-      - job: "Data Engineer | Data Analyst"
-        company: "Northeastern University"
-        # companyUrl: "https://example.com"
-        date: "Feb 2023 - Sep 2023"
-        # featuredLink:
-        #   enable: true
-        #   name: "View the project"
-        #   url: "https://example.com"
-        content: |-
-          - Engineered high-availability data streaming analytics platform, ensuring a **98%** real-time uptime for **20** smart homes using Python
-          - Built an energy dashboard visualizing Key Performance Indicators (**KPIs**) and metrics using **SQL**, **MariaDB**, and **Jupyter Notebooks**
-          - Applied SQL query optimization and software engineering best practices, leading to a **60%** reduction in **SQL** query response times
-          - Performed in-depth Exploratory Data Analysis (**EDA**) to unveil patterns and trends to support data-driven decision-making processes
+      - company: "Montai Therapeutics"
+        companyUrl: "https://montai.com"
+        jobs:
+          - name: "Senior Data Engineer II"
+            date: "Mar 2024 - Present"
+            content: |-
+              - Architected and built a compound property platform on **AWS Batch, EMR, Step Functions, Lambda, Python** and **dbt** that generates **321** attributes for **1.37B** compounds with an SLA of **under 2 hours**, replacing laptop work that took **2-3 days** per property
+              - Set the technical direction for the enterprise data platform: chose **dbt** as the transformation standard, evaluated and rolled out **Dagster**, and built a data mesh with **CI/CD** that cut a production deploy from **36 to 2.5 minutes**
+              - Shipped a production **AI agent** on **Bedrock AgentCore** that diagnoses, patches and re-runs broken data pipelines, and opens a pull request only after the fix passes tests and data validation
+              - Built and re-architected a **45 TB** data lake on **S3, Glue, Athena** and **Apache Iceberg** with **zero-downtime** refreshes
+              - Led the move to **Apache Iceberg** and incremental data modeling, cutting data scanned per run by **98%** and storage by **70%** for a **1.37B-row** search database
+              - Led **FinOps** across teams, saving **$25K** per month (**$300K** per year)
+              - Built **ML data pipelines** on **AWS Batch**: put a **K-means** model into production to label the diversity of **600M** compounds, and finished a similarity workload at the same scale in **under 1 hour**, down from an estimated **6 months**
+              - Led data modeling and mentored data scientists in **dbt, Dagster, PySpark** and **Iceberg**, cutting their largest refreshes from **over 2 hours to under 20 minutes**
+              - Cut **PostgreSQL** data lag from **weekly to under 20 minutes** with **change data capture**, bringing apps and dashboards near real time
+              - Built self-healing ingestion for **430+** external sources, and **event-driven** pipelines that feed an **LLM** named-entity recognition (**NER**) platform on **Bedrock**
+              - Raised engineering standards with **GitHub Actions, AWS CDK** and AI code review, cutting CI build time by **90%**
+              - Built a self-serve **Django** app for vendor catalogs of up to **136M** compounds
 
-      - job: "Data Engineer | Data Platform Engineer"
-        company: "MontAI"
-        # companyUrl: "https://example.com"
-        date: "Jul 2022 - Dec 2022"
-        featuredLink:
-          enable: true
-          name: "I am on the Banner"
-          url: "https://montai.com"
-        content: |- 
-          - Established collected, cleaned, and aggregated health, food, drug, biotech, and bioinformatics Data Lake on **AWS** of **100** TB of data
-          - Developed ETL (**Extract, Transform, Load**) pipelines using **AWS** Glue, Redshift, S3, PySpark, Lambda, and SQS to process **100** TB
-          - Implemented **Test Automation** by test-driven development (TDD) **GitHub actions workflows**, improving existing code quality by **100%**
-          - Performed data integration of **5** GB/day from disparate data sources, **APIs**, and file formats (**XML, CSV, JSON, Parquet, Avro, ORC**)
-          - Translated business objectives and Key Results (**OKRs**) into technical specifications, design documentation, and optimal solutions
-          - Engineered **Python**-based web scrapers to collect, integrate, and parse **10** GB from **APIs**, boosting data collection efficiency.
+          - name: "Data Engineer Co-op (Montai Health)"
+            date: "Jul 2022 - Dec 2022"
+            featuredItems:
+              fontAwesomeIcons:
+                - icon: fas fa-arrow-up-right-from-square
+                  url: https://montai.com
+                  tooltip: I am on the Banner
+            content: |-
+              - Built ETL pipelines on **AWS Glue, Redshift, S3, EMR PySpark, Lambda** and **SQS** that processed **100 TB** of health, food, drug and bioinformatics data into a new data lake
+              - Automated **ML pipelines** with continuous learning and deployment using **Docker, DynamoDB** and **MongoDB**
+              - Integrated **5 GB** per day from **APIs** and varied file formats (**XML, CSV, JSON, Parquet, Avro, ORC**)
+              - Introduced **test-driven development** with **GitHub Actions**
+              - Turned business goals (**OKRs**) into technical specifications and design documentation
+              - Built **Python** web scrapers that collected and parsed **10 GB** of data
 
 
-      - job: "Senior Big Data Engineer"
-        company: "Legato"
-        # companyUrl: "https://example.com"
-        date: "Jun 2018 - Aug 2021"
-        # featuredLink:
-        #   enable: true
-        #   url: "https://example.com"
-        # info:
-        #   enable: true
-        #   content: I worked as a software developer for more than one year in Amazon.
-        content: |
-          - Constructed and led scalable **ETL/ELT** data pipelines for **5 US healthcare** initiatives across Anthem and Blue Cross Blue Shield
-          - Optimized large-scale data transformations in **AWS** Cloud using EMR, EC2, Athena, CloudWatch, Step Functions, cutting costs by **30%**
-          - Automated data quality framework in Spark Scala for **Hive** and **SQL Server**, cutting errors, resulting in **$7000** quarterly cost savings
-          - Built extensible data architecture with **10** Snowflake data marts and data models, improving Business Intelligence (**BI**) metrics by **20%**
-          - Mentored and led a team of **4** new graduates in a training program focused on Big Data and DevOps tools (**Jira, Bitbucket, Bamboo**)
-          - Orchestrated code migration, continuous integration, and continuous deployment (**CI/CD**), reducing deployment time by **25%**
-          - Unified **Agile** Scrum with unit testing, system integration testing, and code reviews, slashing post-deployment defects by **18%**
-          - Enabled the migration of **112** TB of data from on-premises distributed computing **Hadoop** clusters to **AWS** Cloud and **Snowflake**
-          - Performed massive parallel processing (MPP) and large-scale data transformations on cloud and on-premises data warehouses
-          - Built large-scale applications and data structures for data ingestion from **Neo4j, MongoDB** (Graph, NoSQL OLTP) databases in **Airflow**
-          - Integrated **2 ML** pipelines with Continuous Improvement/Learning and automated deployments using **Apache Airflow** and **Docker**
+      - company: "Northeastern University"
+        companyUrl: "https://www.northeastern.edu"
+        jobs:
+          - name: "Data Analyst, ABLE Lab"
+            date: "Feb 2023 - Sep 2023"
+            content: |-
+              - Designed a **Kappa-architecture** streaming analytics platform in **Python** with **98%** real-time uptime for **20** smart homes
+              - Cut **SQL** query response times by **60%** with indexing and query optimization
+              - Built an energy dashboard of key performance indicators (**KPIs**) using **SQL, MariaDB** and **Jupyter Notebooks**
+              - Performed exploratory data analysis (**EDA**) to surface patterns and trends that support data-driven decisions
 
-      - job: "Software Engineer - Hadoop Developer & Big Data Engineer"
-        company: "Middle East Management Consultancy"
-        # companyUrl: "https://example.com"
-        date: "Jun 2016 - May 2018"
-        # info:
-        #   enable: false
-        # featuredLink:
-        #   enable: true
-        #   url: "https://example.com"
-        content: |
-          - Created high-volume robust data infrastructure on distributed computing on-premises Hadoop clusters capable of handling **15** TB
-          - Designed interactive **Tableau** Dashboards to derive meaningful insights, leading to a **12%** increase in pharmaceutical finance sales
-          - Developed **10** end-to-end high-volume, multi-layer data processing pipelines from ingestion layers to the serving and reporting layers
-          - Ingested **26** TB from Relational databases (**MySQL, Oracle, PostgreSQL**) RDBMS via **Sqoop** and **Shell scripts**, enhancing data access
-          - Improved enterprise data warehouse (**EDW**) scalability using facts and dimensions data modeling (**Star Schema, SCD**) by **20%**
-          - Established **DataOps** for version control with git, data cleaning, data management, governance, and data lineage tracking for datasets
-          - Maintained integrity and compliance with clean data sets for **4** projects, contributing to a **15%** improvement in accuracy and reliability
-          - Collaborated with cross-functional teams, managed stakeholders, and gathered requirements for streamlined project communication
-          - Implemented join optimization, data partitioning, and performance tuning, achieving a **40%** improvement in **Apache Spark** jobs
-          - Redesigned Data Lake to use Parquet and Snappy compression to cut **30%** storage and compute costs
-          - Performed Partitioning, Bucketing, Join optimizations, and Compression in Hive
+
+      - company: "Legato Health Technologies"
+        jobs:
+          - name: "Senior Big Data Engineer"
+            date: "Jun 2018 - Aug 2021"
+            content: |-
+              - Enabled the migration of **112 TB** from on-premises **Hadoop** clusters to **AWS** and **Snowflake**
+              - Built **10 Snowflake** data marts that improved business intelligence (**BI**) metrics by **20%**
+              - Optimized large-scale transformations on **AWS** (**EMR, EC2, Athena, Step Functions**), cutting costs by **30%**
+              - Led **ETL/ELT** pipelines for **5 US healthcare** initiatives across Anthem (now Elevance Health) and Blue Cross Blue Shield
+              - Cut deployment time by **25%** with **CI/CD** pipelines, and post-release defects by **18%** with testing and code review gates
+              - Mentored and led **4** new graduates through a Big Data and DevOps training program
+              - Automated data quality checks in **Apache Spark** and **Scala** for **Hive** and **SQL Server**, saving **$7,000** per quarter
+
+
+      - company: "Middle East Management Consultancy and Marketing"
+        jobs:
+          - name: "Software Engineer - Hadoop & Big Data"
+            date: "Jun 2016 - May 2018"
+            content: |-
+              - Improved **Apache Spark** job performance by **40%** with join optimization, partitioning and tuning
+              - Redesigned the data lake with **Parquet** and **Snappy** compression, cutting storage and compute costs by **30%**
+              - Built **10** end-to-end pipelines on **15 TB Hadoop** clusters and ingested **26 TB** from **MySQL, Oracle, PostgreSQL** and **APIs**
+              - Designed **Tableau** dashboards that contributed to a **12%** increase in pharmaceutical finance sales
+              - Improved data warehouse scalability by **20%** with **star schema** and **SCD** modeling
+              - Maintained clean data sets for **4** projects, contributing to a **15%** improvement in accuracy and reliability
+              - Set up version control, data governance and data lineage tracking
+
 
   # Education
   education:
@@ -333,6 +350,10 @@ params:
     enable: true
     # title: "Custom Name"
     items:
+      - title: Great Expedition Behavior (GEB) Team Award
+        content: Team award for work that helped multiple teams across Montai Therapeutics, Apr 2026
+      - title: Great Expedition Behavior (GEB) Award
+        content: Award for cross-functional support that helped teams across the company be productive at Montai Therapeutics, Aug 2024
       - title: Anthem IMPACT Go Above
         content: Award for Innovation for automating and streamlining the CI/CD process at Legato Health Technologies, Mar 2021
         url: https://www.linkedin.com/posts/thomasgeorgethomas_impact-legato-happy-activity-6777437854479077376-whfX/
@@ -649,11 +670,6 @@ params:
     copyright: "All rights reserved"
     pageNotFound: "Page not found"
     emailText: "Check out this site"
-
-  datesFormat:
-    article: "Jan 2, 2006"
-    articleList: "Jan 2, 2006"
-    articleRecent: "Jan 2, 2006"
 
   #customScripts: -| # You can add custom scripts which will be added before </body> tag
   #  <script type="text/javascript"><!-- any script here --></script>

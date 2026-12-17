@@ -1,0 +1,17 @@
+<div class="row justify-content-center">
+    {{ range (site.GetPage "/conferences").Params.talks }}
+    <div class="col-md-12 col-lg-9 my-3">
+        <article class="talk p-4">
+            <div class="talk-event primary-font">{{ .event }}</div>
+            <h4 class="primary-font">{{ .title }}</h4>
+            <p class="talk-meta">
+                {{ .date | time.Format ":date_medium" }} | {{ .location }} | {{ .track }}
+            </p>
+            <p>{{ .summary }}</p>
+            {{ with .link }}
+            <a class="talk-link" href="{{ .url }}" target="_blank" rel="noopener" title="{{ .name }}" aria-label="{{ .name }}"><i class="{{ .icon }}"></i></a>
+            {{ end }}
+        </article>
+    </div>
+    {{ end }}
+</div>

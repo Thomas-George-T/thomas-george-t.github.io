@@ -1,0 +1,18 @@
+{{ define "head" }}
+<meta name="description" content="{{ .Description }}">
+<link rel="stylesheet" href="{{ "css/conferences.css" | relURL }}" media="all">
+
+<!-- fontawesome -->
+<script defer src="{{ "fontawesome-6/all-6.4.2.js" | relURL }}"></script>
+{{ end }}
+
+{{ define "title" }}
+{{ .Title }} | {{ .Site.Title }}
+{{ end }}
+
+{{ define "main" }}
+<section id="conferences" class="container pt-5 pb-5">
+    <h2 class="text-center pb-2 section-title">{{ .Title }}</h2>
+    {{ partial "sections/talks.html" . }}
+</section>
+{{ end }}

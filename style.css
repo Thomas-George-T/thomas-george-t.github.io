@@ -21,6 +21,12 @@
     }
 }
 
+/* The bio's own bullets: one per line, not the skills grid below them */
+#about ul:has(~ ul) {
+    grid-template-columns: minmax(0, 1fr);
+    margin-bottom: 20px;
+}
+
 /* No hero photo is set in config.yaml; without this the theme shows a broken image */
 #hero .image:has(img[src=""]) {
     display: none !important;

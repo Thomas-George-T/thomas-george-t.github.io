@@ -172,9 +172,17 @@ params:
     title: "About Me"
     # image: ""
     content: |-
-      Data platform architect and technical lead, in big data engineering since 2016.
+      Data platform architect and technical lead, in big data engineering since 2016. I set technical direction for enterprise data and AI platforms, and I build them to be fast, reliable and affordable.
 
-      I design and build data platforms that make large-scale science fast, reliable and affordable: AWS lakehouses holding billions of rows, ML data pipelines, AI agents that repair broken data pipelines in production, and FinOps practices that save six figures a year. I also set technical direction and mentor data scientists in data modeling and orchestration.
+      Skilled in data engineering, enterprise data modeling, AI engineering, DevOps and CI/CD.
+
+      - Architected and built a distributed compound property generation platform that generates **321** attributes for **1.37B** compounds in **under 2 hours**, speeding up stakeholder decisions from **1 per week to at least 1 per day**
+      - Scaled an **AWS** lakehouse from a few hundred million to **1.37B** compounds with **zero user outages**
+      - Shipped **AI agents** on **Amazon Bedrock** that fix broken production pipelines with **no manual intervention**
+      - Built a self-serve catalog app that has let scientists load **1.1B+** compound records with no engineering handoff
+      - Led **FinOps** practices that save **$300K** a year
+      - Built **ML data pipelines** that run across **600M** compounds
+      - Mentored data scientists in data modeling and orchestration
     skills:
       enable: true
       title: "Here are a few technologies I've been working with:"
@@ -240,18 +248,18 @@ params:
           - name: "Senior Data Engineer II"
             date: "Mar 2024 - Present"
             content: |-
-              - Architected and built a compound property platform on **AWS Batch, EMR, Step Functions, Lambda, Python** and **dbt** that generates **321** attributes for **1.37B** compounds with an SLA of **under 2 hours**, replacing laptop work that took **2-3 days** per property
+              - Architected and built a distributed compound property generation platform on **AWS Batch, EMR, Step Functions, Lambda, Python** and **dbt** that generates **321** attributes for **1.37B** compounds with an SLA of **under 2 hours**, replacing laptop work that took **2-3 days** per property and enabling stakeholders to make at least **1 decision per day instead of 1 per week**
               - Set the technical direction for the enterprise data platform: chose **dbt** as the transformation standard, evaluated and rolled out **Dagster**, and built a data mesh with **CI/CD** that cut a production deploy from **36 to 2.5 minutes**
-              - Shipped a production **AI agent** on **Bedrock AgentCore** that diagnoses, patches and re-runs broken data pipelines, and opens a pull request only after the fix passes tests and data validation
-              - Built and re-architected a **45 TB** data lake on **S3, Glue, Athena** and **Apache Iceberg** with **zero-downtime** refreshes
-              - Led the move to **Apache Iceberg** and incremental data modeling, cutting data scanned per run by **98%** and storage by **70%** for a **1.37B-row** search database
-              - Led **FinOps** across teams, saving **$25K** per month (**$300K** per year)
               - Built **ML data pipelines** on **AWS Batch**: put a **K-means** model into production to label the diversity of **600M** compounds, and finished a similarity workload at the same scale in **under 1 hour**, down from an estimated **6 months**
+              - Shipped a production **AI agent** on **Bedrock AgentCore** that auto-fixes broken data pipelines with **no manual intervention**, opening a pull request only after the fix passes tests, validation and data quality checks, increasing platform engineering productivity by **27%**
+              - Built a self-serve vendor catalog app on **Django, S3, Athena** and **Batch** that has let scientists load **1.1B+** compound records with no engineering handoff, with **event-driven** ingestion pipelines that carry data from the data lake to end users and applications in **near real time**
+              - Built and re-architected a **45 TB** data lake on **S3, Glue, Athena** and **Apache Iceberg** with **zero-downtime** refreshes
+              - Foresaw data growth outpacing full-table rebuilds and set the direction for incremental data modeling on **Apache Iceberg**, with automated maintenance for all Iceberg tables, scaling from a few hundred million to **1.37B** compounds with **zero user outages** while cutting data scanned per run by **98%** and storage by **70%**
+              - Led **FinOps** across teams, saving **$25K** per month (**$300K** per year)
               - Led data modeling and mentored data scientists in **dbt, Dagster, PySpark** and **Iceberg**, cutting their largest refreshes from **over 2 hours to under 20 minutes**
               - Cut **PostgreSQL** data lag from **weekly to under 20 minutes** with **change data capture**, bringing apps and dashboards near real time
-              - Built self-healing ingestion for **430+** external sources, and **event-driven** pipelines that feed an **LLM** named-entity recognition (**NER**) platform on **Bedrock**
+              - Built self-healing ingestion data pipelines for **430+** external sources, and **event-driven** pipelines that feed an **LLM** named-entity recognition (**NER**) platform on **Bedrock**
               - Raised engineering standards with **GitHub Actions, AWS CDK** and AI code review, cutting CI build time by **90%**
-              - Built a self-serve **Django** app for vendor catalogs of up to **136M** compounds
 
           - name: "Data Engineer Co-op (Montai Health)"
             date: "Jul 2022 - Dec 2022"
